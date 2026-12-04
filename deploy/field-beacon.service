@@ -1,0 +1,22 @@
+[Unit]
+Description=Field Beacon read-only device telemetry
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=fieldbeacon
+WorkingDirectory=/opt/field-beacon
+StateDirectory=field-beacon
+ExecStart=/usr/bin/python3 -m field_beacon run --device pi-lab-01 --source cpu --key-file /var/lib/field-beacon/device.key --database /var/lib/field-beacon/edge.sqlite --collector http://127.0.0.1:4210
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=10
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

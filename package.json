@@ -1,0 +1,7 @@
+{
+  "name": "field-beacon-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "python3 scripts/build.py", "test": "python3 -m unittest discover -s tests -v", "dev": "python3 -m field_beacon preview --port 4210" }
+}
